@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce8ef">
+
+<title>For Goble 💕🧿 | A Birthday Surprise</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --pink:#d96b91;
+  --darkpink:#a93e68;
+  --text:#573746;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  min-height:100vh;
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 10%,#ffe4ed,transparent 40%),
+    radial-gradient(circle at 90% 90%,#f7dce7,transparent 40%),
+    #fff7fa;
+  overflow-x:hidden;
+}
+
+button,input {font:inherit;}
+button {cursor:pointer;}
+
+.page {
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:30px 17px;
+  animation:appear 1s ease;
+}
+
+.page.active {display:flex;}
+
+.container {
+  width:100%;
+  max-width:510px;
+  text-align:center;
+  padding:32px 23px;
+  border:1px solid rgba(217,107,145,.2);
+  border-radius:26px;
+  background:rgba(255,255,255,.76);
+  box-shadow:0 15px 55px rgba(163,74,109,.10);
+  backdrop-filter:blur(15px);
+}
+
+.eyebrow {
+  color:var(--pink);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:17px;
+}
+
+h1,h2 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+h1 {
+  font-size:clamp(32px,9vw,47px);
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+h2 {font-size:30px;margin-bottom:13px;}
+p {line-height:1.8;font-size:14px;}
+.heart {color:var(--pink);}
+.small {font-size:12px;color:#a77d8e;}
+
+.calendar {
+  margin:27px auto 20px;
+  max-width:350px;
+  background:#fff9fb;
+  border:1px solid #f5dce6;
+  border-radius:19px;
+  padding:17px 12px;
+}
+
+.month {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:16px;
+}
+
+.calendar-grid {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+}
+
+.day-name,.day {
+  min-height:39px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+}
+
+.day-name {color:#b27a91;font-weight:700;}
+.day {border-radius:50%;color:#715363;}
+
+.birthday-day {
+  border:none;
+  color:white;
+  background:linear-gradient(135deg,#e889aa,#b84e79);
+  font-weight:700;
+  box-shadow:0 4px 13px #e9a2ba;
+  animation:pulse 1.7s infinite;
+}
+
+.hint {color:#bc7692;font-size:12px;margin-top:15px;}
+
+.main-btn {
+  border:none;
+  padding:14px 25px;
+  border-radius:30px;
+  color:white;
+  background:linear-gradient(120deg,#e58bad,#bd527d);
+  box-shadow:0 7px 20px rgba(189,82,125,.24);
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+  margin-top:17px;
+}
+
+.main-btn:active {transform:scale(.96);}
+
+.secondary-btn {
+  border:1px solid #e9b8ca;
+  background:white;
+  color:#b84e79;
+  padding:11px 20px;
+  border-radius:25px;
+  font-size:12px;
+  margin-top:15px;
+}
+
+/* BIRTHDAY CAKE */
+
+.cake-area {
+  height:250px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin:15px auto 5px;
+}
+
+.cake {
+  position:relative;
+  width:215px;
+  height:105px;
+  margin-top:100px;
+  background:linear-gradient(#fff1f5 0 22%,#e995b0 22% 100%);
+  border-radius:12px 12px 20px 20px;
+  box-shadow:0 12px 0 #d56e94,0 22px 25px #dca5b8;
+}
+
+.cake::before {
+  content:'';
+  position:absolute;
+  top:-19px;
+  left:0;
+  width:100%;
+  height:36px;
+  border-radius:50%;
+  background:#fff4f7;
+  border-bottom:7px solid #efb4c9;
+}
+
+.cake::after {
+  content:'♥  ♥  ♥';
+  position:absolute;
+  top:37px;
+  left:0;
+  width:100%;
+  color:#fff4f8;
+  font-size:23px;
+  letter-spacing:12px;
+  text-align:center;
+}
+
+/* VISIBLE CAKE INSCRIPTION */
+
+.cake-name {
+  position:absolute;
+  top:8px;
+  left:0;
+  width:100%;
+  z-index:4;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:1px;
+  color:#8f2855;
+  text-shadow:0 1px 1px white;
+}
+
+.candle {
+  position:absolute;
+  left:50%;
+  top:-81px;
+  transform:translateX(-50%);
+  width:12px;
+  height:55px;
+  border-radius:4px;
+  background:repeating-linear-gradient(
+    45deg,#fff 0 5px,#e98cae 5px 10px
+  );
+  z-index:3;
+}
+
+.flame {
+  position:absolute;
+  top:-29px;
+  left:-4px;
+  width:20px;
+  height:27px;
+  background:radial-gradient(ellipse at 50% 70%,#fff4a8 10%,#ffae37 50%,#f16b33 80%);
+  border-radius:50%;
+  filter:drop-shadow(0 0 10px #ffb34f);
+  animation:flicker .5s infinite alternate;
+}
+
+.flame.out {opacity:0;transform:scale(0);}
+
+.candle-instruction {
+  margin-top:7px;
+  color:#ad6883;
+  font-size:12px;
+}
+
+/* PERSONAL MESSAGE */
+
+.wish-text {
+  background:#fff7fa;
+  border:1px solid #f4d9e4;
+  border-radius:20px;
+  padding:23px 18px;
+  margin:22px 0;
+  text-align:left;
+}
+
+.wish-text p {margin-bottom:15px;font-size:14px;}
+.wish-text p:last-child {margin-bottom:0;}
+
+.signature {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  color:#bd527d;
+  font-style:italic;
+  margin-top:20px;
+}
+
+/* MEMORIES */
+
+.upload-box {
+  border:1px dashed #dc92ae;
+  border-radius:18px;
+  padding:22px 12px;
+  margin:22px 0;
+  background:#fff8fb;
+}
+
+.upload-box input {width:100%;margin-top:14px;font-size:12px;}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.gallery img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  border-radius:14px;
+  border:4px solid white;
+  box-shadow:0 5px 18px #d9a3b6;
+}
+
+.final-note {
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  color:#b94d78;
+  line-height:1.6;
+  margin-top:25px;
+}
+
+.music-control {
+  position:fixed;
+  right:15px;
+  top:15px;
+  z-index:10;
+  border:1px solid #efc6d5;
+  border-radius:30px;
+  padding:10px 14px;
+  background:#fff9fb;
+  color:#b84e79;
+  font-size:11px;
+  box-shadow:0 4px 15px #d9a3b622;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+  position:fixed;
+  bottom:-30px;
+  color:#e99ab5;
+  opacity:.6;
+  pointer-events:none;
+  animation:floatUp 8s linear forwards;
+  z-index:0;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(16px);}
+  to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse {
+  50% {box-shadow:0 0 0 7px #e9a2ba35;}
+}
+
+@keyframes flicker {
+  from {transform:rotate(-5deg) scale(.96);}
+  to {transform:rotate(5deg) scale(1.05);}
+}
+
+@keyframes floatUp {
+  to {transform:translateY(-110vh) rotate(35deg);opacity:0;}
+}
+
+@media(max-width:380px) {
+  .container {padding:27px 15px;}
+  .gallery img {height:155px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-control" id="musicBtn" onclick="toggleMusic()">
+♫ Play Music
+</button>
+
+<!-- PAGE 1: BIRTHDAY CALENDAR -->
+
+<section class="page active" id="page1">
+<div class="container">
+
+<div class="eyebrow">A little surprise for someone special</div>
+
+<h1>Hey, My <span class="heart">Love</span> ❤️</h1>
+
+<p>
+Some days are special, but one day is
+more beautiful than all the others...
+</p>
+
+<div class="calendar">
+<div class="month">December 2026 ♡</div>
+<div class="calendar-grid" id="calendarGrid"></div>
+<div class="hint">A special date is waiting for you ✨</div>
+</div>
+
+<p class="small">
+There is something waiting behind December 3...
+</p>
+
+<p style="margin-top:20px;color:#c66b8c;font-size:13px">
+Made with love, just for you.
+</p>
+
+</div>
+</section>
+
+<!-- PAGE 2: CAKE AND FIRST WISH -->
+
+<section class="page" id="page2">
+<div class="container">
+
+<div class="eyebrow">December 3 · Your special day</div>
+
+<h1>Happy Birthday,<br>
+<span class="heart">Goble 💕🧿!</span></h1>
+
+<p>
+You are the most beautiful part of my life.
+Happy Birthday my love, Goble.
+Always be happy 😌
+</p>
+
+<div class="cake-area">
+<div class="cake">
+
+<div class="cake-name">GOBLE 💕🧿</div>
+
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+
+</div>
+</div>
+
+<p class="candle-instruction" id="candleText">
+Close your eyes, make a wish and tap below 🕯️
+</p>
+
+<button class="main-btn" id="blowBtn" onclick="blowCandle()">
+Blow the Candle ✨
+</button>
+
+</div>
+</section>
+
+<!-- PAGE 3: PERSONAL BIRTHDAY LETTER -->
+
+<section class="page" id="page3">
+<div class="container">
+
+<div class="eyebrow">A message from my heart</div>
+
+<h1>For You,<br><span class="heart">My Love</span> 🌹</h1>
+
+<div class="wish-text">
+
+<p>
+From the 1st day when I saw you in Dumdum,
+you are the most beautiful person,
+most loved person I have ever seen. 💐🌹
+</p>
+
+<p>
+I wish you to keep smiling 😊 everyday
+and to be the cutest girl as you always are. 💖🧿
+</p>
+
+<p>
+May Allah bless you with lots of happiness
+and prosperity. 💖🧿🧿
+</p>
+
+</div>
+
+<p class="small">
+You deserve all the happiness in this world.
+</p>
+
+<div class="signature">
+Forever with love, Riyajul ❤️
+</div>
+
+<button class="main-btn" onclick="showPage(4)">
+Our Beautiful Memories 📸
+</button>
+
+</div>
+</section>
+
+<!-- PAGE 4: OUR MEMORIES -->
+
+<section class="page" id="page4">
+<div class="container">
+
+<div class="eyebrow">Every picture has a story</div>
+
+<h1>Our Little <span class="heart">World</span> 💗</h1>
+
+<p>
+A collection of moments that make
+our story beautiful.
+</p>
+
+<div class="upload-box">
+
+<h2 style="font-size:21px">Add Our Memories 📷</h2>
+
+<p class="small">
+Choose your favourite pictures from your phone.
+</p>
+
+<input
+type="file"
+id="photoInput"
+accept="image/*"
+multiple
+onchange="loadPhotos(event)"
+>
+
+</div>
+
+<div class="gallery" id="gallery">
+<div style="grid-column:1/-1;padding:15px">
+<p class="small">
+Our special photographs will appear here ❤️
+</p>
+</div>
+</div>
+
+<div class="final-note">
+No matter how many days pass,<br>
+you will always be special to me. ❤️
+</div>
+
+<p style="margin-top:15px">
+Happy Birthday once again, Goble! 🌹
+</p>
+
+<p class="signature">
+With all my love, Riyajul
+</p>
+
+<button class="secondary-btn" onclick="showPage(1)">
+↻ Relive the surprise
+</button>
+
+</div>
+</section>
+
+<script>
+
+/* DECEMBER 2026 CALENDAR */
+
+const calendarGrid = document.getElementById("calendarGrid");
+
+const weekdays = ["S","M","T","W","T","F","S"];
+
+weekdays.forEach(day => {
+const el = document.createElement("div");
+el.className = "day-name";
+el.textContent = day;
+calendarGrid.appendChild(el);
+});
+
+// December 2026 begins on Tuesday
+
+for(let i=0;i<2;i++){
+calendarGrid.appendChild(document.createElement("div"));
+}
+
+for(let day=1;day<=31;day++){
+
+const el=document.createElement(
+day===3?"button":"div"
+);
+
+el.className=day===3
+?"day birthday-day":"day";
+
+el.textContent=day;
+
+if(day===3){
+el.title="Open your birthday surprise";
+el.onclick=()=>showPage(2);
+}
+
+calendarGrid.appendChild(el);
+}
+
+
+/* PAGE NAVIGATION */
+
+function showPage(number){
+
+document.querySelectorAll(".page").forEach(page=>{
+page.classList.remove("active");
+});
+
+document.getElementById("page"+number)
+.classList.add("active");
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* BLOW OUT THE CANDLE */
+
+let candleBlown=false;
+
+function blowCandle(){
+
+if(candleBlown)return;
+
+candleBlown=true;
+
+document.getElementById("flame")
+.classList.add("out");
+
+document.getElementById("candleText")
+.textContent="Your wish has been sent to the universe! ✨";
+
+document.getElementById("blowBtn")
+.textContent="Open Your Birthday Message 💌";
+
+document.getElementById("blowBtn")
+.onclick=()=>showPage(3);
+
+celebrate();
+}
+
+
+/* HEART CELEBRATION */
+
+function celebrate(){
+
+for(let i=0;i<24;i++){
+
+const heart=document.createElement("div");
+
+heart.textContent=["♥","♡","💗","✨"][
+Math.floor(Math.random()*4)
+];
+
+heart.className="floating-heart";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8500);
+}
+}
+
+
+/* PHOTO GALLERY */
+
+let photoURLs=[];
+
+function loadPhotos(event){
+
+const gallery=document.getElementById("gallery");
+
+photoURLs.forEach(url=>URL.revokeObjectURL(url));
+photoURLs=[];
+
+gallery.innerHTML="";
+
+const files=Array.from(event.target.files);
+
+files.forEach(file=>{
+
+if(!file.type.startsWith("image/"))return;
+
+const url=URL.createObjectURL(file);
+photoURLs.push(url);
+
+const img=document.createElement("img");
+img.src=url;
+img.alt="Our memory";
+
+gallery.appendChild(img);
+});
+
+if(gallery.children.length===0){
+gallery.innerHTML=
+'<p class="small">Choose some pictures to see your memories here.</p>';
+}
+}
+
+
+/* DREAMY ORIGINAL INSTRUMENTAL MUSIC */
+
+let audioContext;
+let musicTimer;
+let musicPlaying=false;
+let musicStep=0;
+
+const notes=[
+[261.63,329.63,392.00],
+[293.66,349.23,440.00],
+[220.00,261.63,329.63],
+[246.94,293.66,369.99]
+];
+
+function playNote(frequency,startTime,duration,volume){
+
+const oscillator=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+oscillator.type="sine";
+oscillator.frequency.value=frequency;
+
+gain.gain.setValueAtTime(0.0001,startTime);
+
+gain.gain.exponentialRampToValueAtTime(
+volume,startTime+0.12
+);
+
+gain.gain.exponentialRampToValueAtTime(
+0.0001,startTime+duration
+);
+
+oscillator.connect(gain);
+gain.connect(audioContext.destination);
+
+oscillator.start(startTime);
+oscillator.stop(startTime+duration+0.1);
+}
+
+function musicLoop(){
+
+if(!musicPlaying)return;
+
+const now=audioContext.currentTime;
+const chord=notes[musicStep%notes.length];
+
+chord.forEach(freq=>{
+playNote(freq,now,2.7,0.045);
+});
+
+const melody=chord[musicStep%3];
+
+playNote(melody*2,now+0.4,1.5,0.025);
+
+musicStep++;
+}
+
+async function toggleMusic(){
+
+const btn=document.getElementById("musicBtn");
+
+if(!audioContext){
+
+const AudioContextClass=
+window.AudioContext||window.webkitAudioContext;
+
+if(!AudioContextClass){
+btn.textContent="Music unavailable";
+return;
+}
+
+audioContext=new AudioContextClass();
+}
+
+if(audioContext.state==="suspended"){
+await audioContext.resume();
+}
+
+if(!musicPlaying){
+
+musicPlaying=true;
+btn.textContent="♫ Pause Music";
+
+musicLoop();
+
+musicTimer=setInterval(musicLoop,2800);
+
+}else{
+
+musicPlaying=false;
+clearInterval(musicTimer);
+btn.textContent="♫ Play Music";
+}
+}
+
+
+/* FLOATING HEARTS */
+
+setInterval(()=>{
+
+if(Math.random()>0.65){
+
+const heart=document.createElement("div");
+
+heart.className="floating-heart";
+heart.textContent="♡";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize="18px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8500);
+}
+
+},1800);
+
+</script>
+
+</body>
+  </html>
+  
